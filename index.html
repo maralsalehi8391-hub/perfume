@@ -42,24 +42,24 @@ async function loadStore(){try{const [pr,st]=await Promise.all([fetch(SUPABASE_U
 function applySettings(){const s=settings.storefront||{};if(s.announcement)document.getElementById('announcement').textContent=s.announcement;if(s.hero_title)document.getElementById('heroTitle').textContent=s.hero_title;if(s.hero_text)document.getElementById('heroText').textContent=s.hero_text;if(s.products_title)document.getElementById('productsTitle').textContent=s.products_title;if(s.products_subtitle)document.getElementById('productsSubtitle').textContent=s.products_subtitle;if(s.footer_text)document.getElementById('footerText').textContent=s.footer_text;renderContactList(s.contact||'');const theme=(settings.theme||{}).preset||'ivory';document.body.classList.remove('theme-ivory','theme-noir','theme-rose','theme-purple','theme-emerald','theme-midnight','theme-champagne','theme-blush','theme-burgundy','theme-white','theme-mocha','theme-sage','theme-ocean','theme-lavender','theme-terracotta','theme-silver','theme-desert','theme-cherry','theme-beige','theme-diamond');document.body.classList.add('theme-'+(['ivory','noir','rose','purple','emerald','midnight','champagne','blush','burgundy','white','mocha','sage','ocean','lavender','terracotta','silver','desert','cherry','beige','diamond'].includes(theme)?theme:'ivory'))}
 function renderContactList(raw){
  const box=document.getElementById('footerContact');box.replaceChildren();
- const lines=String(raw||'').split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+ const lines=String(raw||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  if(!lines.length){const item=document.createElement('span');item.className='contact-item';item.textContent='برای مشاوره و پشتیبانی با ما در تماس باشید.';box.append(item);return}
  lines.forEach(line=>{
-  const split=line.match(/^([^:：]{1,35})\\s*[:：]\\s*(.+)$/);
+  const split=line.match(/^([^:：]{1,35})\s*[:：]\s*(.+)$/);
   const label=split?split[1].trim():'ارتباط با ما';
   let value=split?split[2].trim():line;
   const key=label.toLowerCase();
   let href='';
-  const digits=value.replace(/[\\s()+-]/g,'');
+  const digits=value.replace(/[\s()+-]/g,'');
   if(/واتساپ|whatsapp/i.test(key)){
-   href=/^https?:\\/\\//i.test(value)?value:(/^\\+?\\d{8,15}$/.test(digits)?'https://wa.me/'+digits.replace(/^0/,'98'):'');
+   href=/^https?:\/\//i.test(value)?value:(/^\+?\d{8,15}$/.test(digits)?'https://wa.me/'+digits.replace(/^0/,'98'):'');
   }else if(/اینستاگرام|instagram/i.test(key)){
-   href=/^https?:\\/\\//i.test(value)?value:(value.startsWith('@')?'https://instagram.com/'+value.slice(1):'');
+   href=/^https?:\/\//i.test(value)?value:(value.startsWith('@')?'https://instagram.com/'+value.slice(1):'');
   }else if(/تلگرام|telegram/i.test(key)){
-   href=/^https?:\\/\\//i.test(value)?value:(value.startsWith('@')?'https://t.me/'+value.slice(1):'');
+   href=/^https?:\/\//i.test(value)?value:(value.startsWith('@')?'https://t.me/'+value.slice(1):'');
   }else if(/تلفن|موبایل|تماس|phone|mobile/i.test(key)){
-   href='tel:'+value.replace(/[^+\\d]/g,'');
-  }else if(/^https?:\\/\\//i.test(value)){href=value}
+   href='tel:'+value.replace(/[^+\d]/g,'');
+  }else if(/^https?:\/\//i.test(value)){href=value}
   const item=document.createElement(href?'a':'span');
   item.className=href?'contact-link':'contact-item';
   if(href){item.href=href;if(/^https?:/i.test(href)){item.target='_blank';item.rel='noopener noreferrer'}}
